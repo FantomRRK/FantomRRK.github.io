@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Балаган Безумия — Полный гайд | Dota 2</title>
+    <style>
+        :root {
+            --bg: #0a0e17;
+            --card: #151d2e;
+            --accent: #e8a95b;
+            --accent2: #9b59b6;
+            --text: #cbd5e1;
+            --text-light: #f1f5f9;
+            --border: #2a3548;
+            --danger: #e74c3c;
+            --success: #2ecc71;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--text); line-height: 1.7; }
+
+        /* Header */
+        header {
+            background: linear-gradient(180deg, #0f1524 0%, var(--bg) 100%);
+            padding: 18px 40px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        .logo { font-size: 22px; font-weight: 800; color: var(--accent); letter-spacing: 2px; }
+        nav { display: flex; flex-wrap: wrap; gap: 5px; }
+        nav a {
+            color: var(--text); text-decoration: none; margin-left: 20px; font-weight: 500; font-size: 14px;
+            transition: 0.2s; padding: 6px 10px; border-radius: 6px; border: 1px solid transparent;
+        }
+        nav a:hover { color: var(--accent); background: rgba(232, 169, 91, 0.1); border-color: rgba(232, 169, 91, 0.3); }
+        nav a:active { background: rgba(232, 169, 91, 0.25); }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 100px 20px 80px;
+            background: radial-gradient(ellipse at 50% 0%, rgba(155, 89, 182, 0.15) 0%, transparent 60%),
+                        radial-gradient(ellipse at 50% 100%, rgba(232, 169, 91, 0.08) 0%, transparent 50%);
+        }
+        .hero h1 { font-size: 56px; color: var(--text-light); margin-bottom: 12px; text-shadow: 0 0 30px rgba(232, 169, 91, 0.2); }
+        .hero .subtitle { font-size: 20px; color: var(--accent2); margin-bottom: 20px; font-weight: 600; }
+        .hero p { font-size: 17px; max-width: 750px; margin: 0 auto; color: #94a3b8; }
+        .hero-stats { display: flex; justify-content: center; gap: 40px; margin-top: 40px; flex-wrap: wrap; }
+        .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px 35px; }
+        .stat-box .num { font-size: 32px; font-weight: 800; color: var(--accent); display: block; }
+        .stat-box .label { font-size: 13px; color: #64748b; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Container */
+        .container { max-width: 1300px; margin: 0 auto; padding: 50px 25px; }
+        h2 { color: var(--text-light); font-size: 34px; margin-bottom: 10px; }
+        .section-desc { color: #64748b; margin-bottom: 35px; font-size: 16px; }
+        .section-divider { border: none; border-top: 1px solid var(--border); margin: 60px 0; }
+
+        /* Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 25px; margin-bottom: 50px; }
+        .grid-sm { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+
+        /* Card */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            transition: 0.3s;
+            position: relative;
+        }
+        .card:hover { border-color: #3d4f6b; transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+        .card-icon { font-size: 38px; margin-bottom: 12px; display: block; }
+        .card h3 { color: var(--accent); font-size: 20px; margin-bottom: 10px; }
+        .card p { font-size: 14.5px; color: #94a3b8; }
+        .card .badge {
+            display: inline-block; padding: 3px 12px; border-radius: 20px;
+            font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+        .badge-tier1 { background: rgba(46, 204, 113, 0.15); color: #2ecc71; border: 1px solid rgba(46, 204, 113, 0.3); }
+        .badge-tier2 { background: rgba(232, 169, 91, 0.15); color: #e8a95b; border: 1px solid rgba(232, 169, 91, 0.3); }
+        .badge-tier3 { background: rgba(231, 76, 60, 0.15); color: #e74c3c; border: 1px solid rgba(231, 76, 60, 0.3); }
+        .badge-boss { background: rgba(155, 89, 182, 0.2); color: #bb8fce; border: 1px solid rgba(155, 89, 182, 0.4); }
+        .badge-item { background: rgba(52, 152, 219, 0.15); color: #5dade2; border: 1px solid rgba(52, 152, 219, 0.3); }
+        .badge-zone { background: rgba(155, 89, 182, 0.15); color: #bb8fce; border: 1px solid rgba(155, 89, 182, 0.3); }
+
+        /* Tier List */
+        .tier-row { display: flex; align-items: stretch; margin-bottom: 12px; background: var(--card); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+        .tier-label { min-width: 70px; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; color: #0a0e17; }
+        .tier-s { background: #e74c3c; }
+        .tier-a { background: #e8a95b; }
+        .tier-b { background: #2ecc71; }
+        .tier-c { background: #5dade2; }
+        .tier-content { padding: 15px 20px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+        .tier-hero { background: #1e293b; padding: 6px 14px; border-radius: 6px; font-size: 14px; color: var(--text-light); border: 1px solid var(--border); }
+
+        /* Boss Table */
+        .boss-card { background: linear-gradient(135deg, #1a1f2e 0%, #151d2e 100%); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-bottom: 20px; }
+        .boss-card h3 { color: var(--accent2); font-size: 22px; margin-bottom: 8px; }
+        .boss-card .mech { color: var(--danger); font-weight: 600; font-size: 14px; margin-bottom: 12px; }
+        .boss-card ul { list-style: none; padding-left: 0; }
+        .boss-card ul li { padding: 6px 0; padding-left: 22px; position: relative; font-size: 14.5px; color: #94a3b8; }
+        .boss-card ul li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); }
+
+        /* Steps */
+        .step-list { counter-reset: step; }
+        .step-item { display: flex; gap: 20px; padding: 22px; background: var(--card); border-radius: 10px; margin-bottom: 14px; border: 1px solid var(--border); }
+        .step-num { counter-increment: step; content: counter(step); width: 44px; height: 44px; min-width: 44px; border-radius: 50%; background: var(--accent); color: #0a0e17; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; }
+        .step-text h4 { color: var(--text-light); font-size: 17px; margin-bottom: 5px; }
+        .step-text p { font-size: 14px; color: #94a3b8; }
+
+        /* Tips Box */
+        .tip-box { background: rgba(232, 169, 91, 0.06); border-left: 4px solid var(--accent); padding: 18px 22px; border-radius: 0 8px 8px 0; margin-bottom: 14px; }
+        .tip-box strong { color: var(--accent); }
+        .tip-box p { font-size: 14.5px; color: #94a3b8; margin-top: 4px; }
+        .warning-box { background: rgba(231, 76, 60, 0.06); border-left: 4px solid var(--danger); padding: 18px 22px; border-radius: 0 8px 8px 0; margin-bottom: 14px; }
+        .warning-box strong { color: var(--danger); }
+        .warning-box p { font-size: 14.5px; color: #94a3b8; margin-top: 4px; }
+
+        /* Shop Guide */
+        .shop-step { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 22px; margin-bottom: 14px; }
+        .shop-step h4 { color: var(--accent); font-size: 18px; margin-bottom: 8px; }
+        .shop-step p { font-size: 14.5px; color: #94a3b8; }
+
+        /* Кнопка "Наверх" */
+        .back-to-top {
+            position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px;
+            background: var(--accent); color: #0a0e17; border: none; border-radius: 50%;
+            font-size: 24px; font-weight: bold; cursor: pointer; display: none;
+            align-items: center; justify-content: center; z-index: 200; transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+        .back-to-top:hover { background: #f0c38e; transform: translateY(-3px); }
+
+        /* Footer */
+        footer { text-align: center; padding: 40px; border-top: 1px solid var(--border); color: #475569; font-size: 13px; margin-top: 60px; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 34px; }
+            header { padding: 15px 20px; flex-direction: column; gap: 10px; }
+            nav a { margin: 0 5px; font-size: 12px; padding: 4px 6px; }
+            .tier-row { flex-direction: column; }
+            .tier-label { min-width: 100%; padding: 8px; font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">🎪 DOTA 2 · БАЛАГАН БЕЗУМИЯ</div>
+        <nav>
+            <a href="#structure">Структура</a>
+            <a href="#zones">Зоны</a>
+            <a href="#heroes">Герои</a>
+            <a href="#bosses">Боссы</a>
+            <a href="#shop">Лавка</a>
+            <a href="#items">Предметы</a>
+            <a href="#build">Тактика</a>
+            <a href="#progression">Прокачка</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Балаган Безумия</h1>
+        <div class="subtitle">Полное руководство по PvE-режиму «Тёмного карнавала»</div>
+        <p>Кооперативный рогалик на 4 игроков. Проходите арены, собирайте сувениры с безумными примочками, побеждайте боссов и доберитесь до Короля-кукловода.</p>
+        <div class="hero-stats">
+            <div class="stat-box"><span class="num">14</span><span class="label">Раундов</span></div>
+            <div class="stat-box"><span class="num">4</span><span class="label">Типа зон</span></div>
+            <div class="stat-box"><span class="num">3</span><span class="label">Босса</span></div>
+            <div class="stat-box"><span class="num">20</span><span class="label">Героев</span></div>
+        </div>
+    </section>
+
+    <main class="container">
+
+        <!-- ===== СТРУКТУРА ===== -->
+        <section id="structure">
+            <h2>📋 Структура забега</h2>
+            <p class="section-desc">Забег состоит из 14 раундов: арены с волнами крипов, 2 бонусные мини-игры и 3 босса. Каждое прохождение отличается от прошлого: новые враги и локации миксуются случайно.</p>
+
+            <div class="grid-sm">
+                <div class="card">
+                    <span class="card-icon">⚔️</span>
+                    <h3>Зоны с крипами</h3>
+                    <p>Убиваем все, что бежит на нас. Нужно выжить и добраться до выхода (зелёная точка на мини-карте). При активации выхода спавнится ещё больше врагов и бежит Рошан.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">👑</span>
+                    <h3>Зоны с боссом</h3>
+                    <p>Два промежуточных босса (4-й и 9-й раунды, случайные автоматоны) и финальный — Кольяччи. Уворачиваемся от фиолетовых анимаций и бьём одну тушку.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🎲</span>
+                    <h3>Зоны мини-игр</h3>
+                    <p>Две мини-игры для фарма золота. Одна из них — «Цирковое побоище», где вы сражаетесь против своих же союзников. Больше фрагов = больше золота.</p>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <strong>💡 Важно:</strong>
+                <p>У героев по 3 жизни. Если вас убьют на этапе побега из зоны — смерть окончательная. Хотя бы один союзник должен покинуть зону после таймера, тогда остальные возродятся в безопасной зоне.</p>
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Про звезды и выход:</strong>
+                <p>Зачищайте волны для 3 звёзд и берите побочные задания (кристаллы, клетки, элитные цели). К выходу бегите только когда готовы — при активации выхода спавнится больше врагов и бежит Рошан. Для перехода не обязательно собирать все 3 звезды — их можно дофармить, стоя у выхода и убивая бегущих крипов. Но осторожно: Рошан убивает с тычки.</p>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- ===== ЗОНЫ ===== -->
+        <section id="zones">
+            <h2>🗺️ Типы зон</h2>
+            <p class="section-desc">Всего в режиме четыре вида зон. Зоны покупок идут после каждого раунда — иногда там только лавка, а порой и неожиданные NPC.</p>
+
+            <div class="grid-sm">
+                <div class="card">
+                    <span class="badge badge-zone">Зона 1</span>
+                    <h3>⚔️ Зоны с крипами</h3>
+                    <p>Убиваем все, что бежит на нас. С каждой секундой врагов становится больше. Следуйте указаниям — «пальчик» подскажет, куда и зачем бежать.</p>
+                </div>
+                <div class="card">
+                    <span class="badge badge-zone">Зона 2</span>
+                    <h3>🛒 Зоны покупок</h3>
+                    <p>Закупаемся в магазине и взаимодействуем с юнитами для усилений. Продают нам это NPC — Bristleback и всякие жабы. Обращайте внимание на новых NPC: они предложат бонус за деньги. Чтобы пройти дальше, придётся пообщаться с каждым — либо купить бонус, либо прожать «Уйти».</p>
+                </div>
+                <div class="card">
+                    <span class="badge badge-zone">Зона 3</span>
+                    <h3>👑 Зоны с боссом</h3>
+                    <p>Уворачиваемся от фиолетовых анимаций и бьём одну тушку. Боссов в одной сессии три: два промежуточных (случайные автоматоны) и один финальный (всегда Кольяччи, брат Ringmaster).</p>
+                </div>
+                <div class="card">
+                    <span class="badge badge-zone">Зона 4</span>
+                    <h3>🎲 Зоны мини-игр</h3>
+                    <p>Фармим золото, все интуитивно понятно. Мини-игр две. Одна из них — «Цирковое побоище», где вы сражаетесь против своих же союзников.</p>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <strong>💡 Побочные задания:</strong>
+                <p>Уничтожайте мобов для трёх звёзд, а также выполняйте дополнительные квесты: убить более опасного врага, дотащить кристалл до точки или довести до него юнита, разбить клетку. За всё это вы получаете дополнительное золото.</p>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- ===== ГЕРОИ ===== -->
+        <section id="heroes">
+            <h2>🦸 Герои и связки</h2>
+            <p class="section-desc">На старте доступны 8 героев. Остальные 12 покупаются за шестерёнки. Вот актуальная статистика побед (по данным battlepass.ru) .</p>
+
+            <div class="tier-row" data-tier="s">
+                <div class="tier-label tier-s">S</div>
+                <div class="tier-content">
+                    <span class="tier-hero" data-tier="s">Largo — 63.9% WR</span>
+                    <span class="tier-hero" data-tier="s">Venomancer — 51.9% WR</span>
+                </div>
+            </div>
+            <div class="tier-row" data-tier="a">
+                <div class="tier-label tier-a">A</div>
+                <div class="tier-content">
+                    <span class="tier-hero" data-tier="a">Muerta — 47.1% WR</span>
+                    <span class="tier-hero" data-tier="a">Sniper — 45.8% WR</span>
+                    <span class="tier-hero" data-tier="a">Troll Warlord — 44.8% WR</span>
+                </div>
+            </div>
+            <div class="tier-row" data-tier="b">
+                <div class="tier-label tier-b">B</div>
+                <div class="tier-content">
+                    <span class="tier-hero" data-tier="b">Gyrocopter — 40.7% WR (лучший из стартовых)</span>
+                    <span class="tier-hero" data-tier="b">Legion Commander — 39.9% WR</span>
+                    <span class="tier-hero" data-tier="b">Timbersaw — 39.8% WR</span>
+                </div>
+            </div>
+            <div class="tier-row" data-tier="c">
+                <div class="tier-label tier-c">C</div>
+                <div class="tier-content">
+                    <span class="tier-hero" data-tier="c">Crystal Maiden — 32.1% WR (худший из стартовых)</span>
+                </div>
+            </div>
+
+            <p class="section-desc" style="margin-top: 20px;">⚠️ <strong>Важно:</strong> Largo, Venomancer, Muerta, Sniper и Troll Warlord — <strong>недоступны со старта</strong>. Их нужно покупать за шестерёнки. Если вы только начинаете — берите Gyrocopter, Legion Commander или Timbersaw и быстрее копите по 100 шестерёнок на сильных открываемых персонажей.</p>
+
+            <h3 style="color: var(--text-light); margin: 30px 0 15px;">Метовые пики и рабочие связки</h3>
+            <div class="grid-sm">
+                <div class="card">
+                    <span class="badge badge-tier1">Мета</span>
+                    <h3>Сильные герои</h3>
+                    <p><strong>Largo</strong> (высокий винрейт на старте меты), <strong>Legion Commander</strong>, <strong>Muerta</strong>, <strong>Sniper</strong>, <strong>Gyrocopter</strong> (популярный билд через Flak Cannon и керри-урон), <strong>Axe</strong> (танк через Counter Helix).</p>
+                </div>
+                <div class="card">
+                    <span class="badge badge-tier2">Связки</span>
+                    <h3>Пары с Largo</h3>
+                    <p>Хорошо заходят пары с Largo: <strong>Kunkka</strong>, <strong>Hoodwink</strong>, <strong>Sniper</strong>, <strong>Legion Commander</strong> или <strong>Axe</strong>. Largo баффает союзников-магов и даёт команде мощный прирост урона.</p>
+                </div>
+                <div class="card">
+                    <span class="badge badge-tier2">Старт</span>
+                    <h3>Бесплатные герои</h3>
+                    <p>На старте берите надёжных <strong>Gyrocopter</strong>, <strong>Legion Commander</strong> или <strong>Timbersaw</strong> и быстрее копите по 100 шестерёнок на сильных открываемых персонажей.</p>
+                </div>
+            </div>
+
+            <h3 style="color: var(--text-light); margin: 30px 0 15px;">Советы из комментариев игроков</h3>
+            <div class="tip-box">
+                <strong>💬 ZerlingeR:</strong>
+                <p>«Axe со стартовым сувениром на крутилку по нажатию за ману солит любого босса».</p>
+            </div>
+            <div class="tip-box">
+                <strong>💬 Redfter:</strong>
+                <p>«Gyrocopter с сувениром на огонь с флека имеет абсурдный дпс».</p>
+            </div>
+            <div class="tip-box">
+                <strong>💬 xRaZze:</strong>
+                <p>«Проходил два раза с Kunkka/Gyrocopter. <strong>Lina</strong> ещё понравилась за счёт аганима — начинаешь летать и можно изи перелететь от большой пачки врагов или приколов ласт босса. Собрать фейзы для прохождения через юнитов, можно ещё один слот на мс, если он маленький (поможет против лезвий на ласт боссе). Итемы по дефолту: половина в быстрый урон (Daedalus, Mjollnir), половина в защиту (Shiva's Guard, Satanic)».</p>
+            </div>
+            <div class="tip-box">
+                <strong>💬 w3bbr:</strong>
+                <p>«Venomancer, Dark Seer, Crystal Maiden выглядят сильно. Особенно Venomancer с его ультой на -фпс на весь экран. Я так звезды фармил последние: пока бежишь к выходу, кидаешь ульт и потом смотришь на слайдшоу».</p>
+            </div>
+
+            <h3 style="color: var(--text-light); margin: 30px 0 15px;">Рекомендуемый состав команды</h3>
+            <div class="grid-sm">
+                <div class="card">
+                    <span class="badge badge-tier1">2 ДД</span>
+                    <h3>Урон по площади</h3>
+                    <p>Sniper, Gyrocopter, Muerta, Lina, Kez. Ваша задача — быстро зачищать пачки крипов и сносить боссов. Sniper с правильными примочками может наносить до 60 000 урона каждые 3 секунды .</p>
+                </div>
+                <div class="card">
+                    <span class="badge badge-tier2">2 Поддержки</span>
+                    <h3>Танки и бафферы</h3>
+                    <p>Axe, Kunkka, Dark Seer, Largo, Crystal Maiden. Largo — лучший герой режима благодаря баффам союзников-магов. Crystal Maiden даёт ману и неплохо чистит крипов, но имеет самый низкий винрейт среди стартовых — играйте осторожно .</p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- ===== БОССЫ ===== -->
+        <section id="bosses">
+            <h2>👹 Боссы</h2>
+            <p class="section-desc">Промежуточные боссы (4-й и 9-й раунды) случайны. Финальный — всегда Король-кукловод.</p>
+
+            <div class="boss-card">
+                <span class="badge badge-boss">Финальный босс</span>
+                <h3>Король-кукловод (Кольяччи / Puppet King)</h3>
+                <div class="mech">Ключевая механика: прожекторы</div>
+                <p style="color: #94a3b8; margin-bottom: 15px;">При заполнении арены тьмой или появлении прожекторов <strong>забегайте в свет, а не убегайте из него</strong>. Если остаться снаружи — мгновенная смерть .</p>
+                <ul>
+                    <li><strong>Хлыст (Whip):</strong> босс трижды бьёт кнутом по земле рядом с каждым персонажем — выходим из фиолетовых кружочков. Урон большой и накладывает страх.</li>
+                    <li><strong>Spotlight:</strong> три луча фокусируются в одной области, в которой мы защищены от ядовитого тумана — пережидаем в этой зоне. Она движется.</li>
+                    <li><strong>Коробки:</strong> босс призывает коробки, которые после задержки летят по прямой в сторону героев. Если попадают в персонажа — он теряет предметы. Чтобы вернуть артефакты, убиваем появившихся юнитов.</li>
+                    <li><strong>Пилы и моноцикл:</strong> через всю арену запускаются сотни колёс, от которых надо уворачиваться — они наносят солидный урон. С какой стороны поедут — зависит от положения босса, с потерей здоровья он прыгает по краям манежа.</li>
+                    <li><strong>Мячики:</strong> босс раскидывает вокруг себя сотню мячиков, которые наносят урон и оглушают. В течение 3-5 секунд выбегаем из фиолетовых кругов.</li>
+                    <li><strong>Хуки (Meat Hook) и Impalement Arts:</strong> по ходу боя со стороны трибун летят несколько хуков и копий. Следим и уворачиваемся.</li>
+                </ul>
+            </div>
+
+            <h3 style="color: var(--text-light); margin: 25px 0 15px;">Боссы 1 и 2 этапов (4-й и 9-й раунды)</h3>
+            <div class="tip-box">
+                <strong>💡 Общее правило:</strong>
+                <p>Читайте конкретный паттерн выпавшего босса. Ломайте объекты/тотемы/шпили (обычно хватает 3–4 ударов), выходите из зон взрывов и контроля. При механике спрятавшегося в союзнике Infest — отходите от этого героя радиусом подальше от взрыва.</p>
+            </div>
+
+            <div class="grid-sm">
+                <div class="card">
+                    <span class="badge badge-boss">Промежуточный</span>
+                    <h3>Morphling</h3>
+                    <p>Копирует способности всей вашей команды. Если в составе есть мощные AoE-маги — будьте готовы получить их же заклинания в ответ. Убивайте быстро.</p>
+                </div>
+                <div class="card">
+                    <span class="badge badge-boss">Промежуточный</span>
+                    <h3>Lifestealer</h3>
+                    <p>Прыгает по арене и использует Infest Bomb. Наносит огромный урон по площади. Следите за красной подсветкой на земле и отходите заранее . При механике Infest в союзнике — отходите от этого героя подальше от взрыва.</p>
+                </div>
+                <div class="card">
+                    <span class="badge badge-boss">Промежуточный</span>
+                    <h3>Tidehunter / Sven</h3>
+                    <p>Классические танки-автоматоны. Мощные AoE-удары. Ломайте тотемы и шпили (3–4 удара), выходите из зон контроля. Против них важна мобильность — не стойте на одном месте.</p>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Про лезвия на ласт боссе:</strong>
+                <p>Игроки отмечают, что лезвия на финальном боссе иногда генерируются без физической возможности их задоджить. Проще просто собрать <strong>Eul's Scepter</strong> (если боишься — добавь аугментацию на 2 активных заряда). В принципе это единственная фаза во всём ивенте, где можно умереть не из-за своей ошибки.</p>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- ===== ЛАВКА ===== -->
+        <section id="shop">
+            <h2>🛒 Лавка и покупки</h2>
+            <p class="section-desc">В зонах покупок продают три вида усилений: предметы, примочки и сувениры. Вот как это работает.</p>
+
+            <div class="shop-step">
+                <h4>📦 Предметы</h4>
+                <p>Тут всё понятно, практически ничего нового. Предметы выдаются случайно — покупаем и собираем их по частям. Некоторые артефакты в лавке продаются с уже вставленными примочками.</p>
+            </div>
+            <div class="shop-step">
+                <h4>💎 Примочки</h4>
+                <p>Дополнительные пассивные бонусы внутри предметов. В левом верхнем углу находятся примочки — их можно вставить в любой предмет, количество ячеек зависит от его цены. Кликните по приобретённой примочке, её иконка находится справа от инвентаря. Например, в Rod of Atos можно вставить примочку на +100 радиусу определённой способности.</p>
+            </div>
+            <div class="shop-step">
+                <h4>🎁 Сувениры</h4>
+                <p>Специальные эффекты на выживаемость или урон. Вставляйте примочки в слоты предметов под ключевые скиллы и характеристики, а сувениры берите под синергию способностей.</p>
+            </div>
+
+            <div class="tip-box">
+                <strong>💡 Полезные механики лавки:</strong>
+                <p>• В лавке можно купить предмет по скидке и дополнительную жизнь. <br>• Предметы можно закреплять — они останутся не только в новой зоне покупок, но и при ручном обновлении лавки. <br>• Цена рероллов увеличивается с каждым разом в рамках одной сессии. <br>• В зонах покупки обращайте внимание на новых NPC: они предложат бонус за деньги. Чтобы пройти дальше, придётся пообщаться с каждым — либо купить бонус, либо прожать кнопку «Уйти».</p>
+            </div>
+
+            <div class="tip-box">
+                <strong>💬 Совет из комментариев (xRaZze):</strong>
+                <p>«Аугментацию рейтить только если она золотая (легендарная). Всех юнитов в комнате с магазином игнорировать и покупать только итемы из лавки (обязательно закреплять предметы в лавке, чтобы дособрать без рероллов)».</p>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- ===== ПРЕДМЕТЫ / СУВЕНИРЫ ===== -->
+        <section id="items">
+            <h2>💎 Сувениры и примочки</h2>
+            <p class="section-desc">Сувениры — это специальные предметы с уникальными эффектами. К ним добавляются «примочки» (аугменты), которые меняют статы и правила игры. Эффекты случайны в каждом забеге.</p>
+
+            <h3 style="color: var(--text-light); margin-bottom: 20px;">Лучшие сувениры</h3>
+            <div class="grid">
+                <div class="card">
+                    <span class="card-icon">🌀</span>
+                    <h3>Veil of Avernus</h3>
+                    <span class="badge badge-item">Защита</span>
+                    <p><strong>20% макс. HP → барьер от всего урона.</strong> Каждые 22 секунды — сильное развеивание и новый барьер. Когда барьер лопается — взрыв на 80% его запаса по области 675. Абсолютный must-have для танков.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🧥</span>
+                    <h3>Claszureme Cloak</h3>
+                    <span class="badge badge-item">Выживание</span>
+                    <p><strong>20% шанс при получении урона:</strong> фазовая скорость, неуязвимость и +1000 к скорости передвижения на 1.5 сек. Раз в 5 секунд. Позволяет пережить смертельные механики боссов.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🪓</span>
+                    <h3>Axe (Топор)</h3>
+                    <span class="badge badge-item">Урон</span>
+                    <p><strong>Каждые 5 атак (ваших или по вам):</strong> вращение, наносящее 50% урона от атаки в виде чистого урона по области 275. Отлично для Axe, Legion Commander, Kunkka.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🍀</span>
+                    <h3>Aggron's Lucky Tibia</h3>
+                    <span class="badge badge-item">Утилита</span>
+                    <p><strong>После применения способности:</strong> 25% шанс мгновенного отката. Работает на всё. С хорошим RNG вы можете спамить ульту каждые пару секунд.</p>
+                </div>
+            </div>
+
+            <h3 style="color: var(--text-light); margin: 30px 0 20px;">Примочки (Аугменты) — обмен статов</h3>
+            <div class="grid-sm">
+                <div class="card">
+                    <h3>Plunge Augment</h3>
+                    <span class="badge badge-tier2">+30 INT / -30 STR</span>
+                    <p>Для магов, которым не нужна сила. Sniper, Lina, Crystal Maiden — берите смело. Танкам (Axe, Kunkka) — не рекомендуется.</p>
+                </div>
+                <div class="card">
+                    <h3>Splash Augment</h3>
+                    <span class="badge badge-tier2">+10 INT / -10 AGI</span>
+                    <p>Универсальный обмен. Минус ловкости не критичен для большинства героев, а интеллект даёт ману и урон заклинаний.</p>
+                </div>
+                <div class="card">
+                    <h3>Nishai Totem</h3>
+                    <span class="badge badge-tier2">AoE-контроль</span>
+                    <p>Применение способности оглушает врагов в радиусе 350 на 1.1 сек и наносит 90 урона. Убитые способностями враги отбрасываются, нанося урон проходящим сквозь них и оглушая их. Отлично для Zeus, Lina, Venomancer.</p>
+                </div>
+                <div class="card">
+                    <h3>Quantum Knuckles</h3>
+                    <span class="badge badge-tier2">Синергия с Вакуумом</span>
+                    <p>Каждый враг, притянутый «Вакуумом», даёт +3 INT на 12 сек. Атаки расщепляются на 30% урона по области размером с радиус Вакуума. Работает только при наличии Вакуума в предметах.</p>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <strong>💡 Главный совет по предметам:</strong>
+                <p>Берите предметы на фарм и выживание в начале. К боссам собирайте вампиризм, урон и лечение. Для саппортов — ауры и предметы поддержки. Вставляйте примочки в слоты под ключевые скиллы и характеристики, а сувениры — под синергию способностей.</p>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- ===== ТАКТИКА ===== -->
+        <section id="build">
+            <h2>🎯 Пошаговая тактика</h2>
+            <p class="section-desc">Как проходить арены и не умирать.</p>
+
+            <div class="step-list">
+                <div class="step-item">
+                    <div class="step-num">1</div>
+                    <div class="step-text">
+                        <h4>Выберите роли до старта</h4>
+                        <p>2 ДД (Sniper, Gyrocopter, Lina) + 2 поддержки (Axe, Kunkka, Largo, Crystal Maiden). Без баланса урона и выживания вы не пройдёте третий этаж.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">2</div>
+                    <div class="step-text">
+                        <h4>Фармите элитных крипов и берите побочные задания</h4>
+                        <p>На аренах убивайте в первую очередь элитных мобов — они дают больше золота и стаков. Берите побочные задания: кристаллы, клетки, элитные цели. Собирайте крипов в кучу и зачищайте AoE-способностями.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">3</div>
+                    <div class="step-text">
+                        <h4>Не гонитесь за 3 звездами и не спешите к выходу</h4>
+                        <p>Для перехода хватит 1-2 звёзд. К выходу бегите только когда готовы — при активации выхода спавнится больше врагов и бежит Рошан. Лучше выжить и добраться до выхода, чем потерять все жизни ради идеального раунда.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">4</div>
+                    <div class="step-text">
+                        <h4>Боссы: уворачивайтесь от фиолетового</h4>
+                        <p>Все AoE-атаки боссов подсвечиваются красно-фиолетовым на земле. Увидели зону — сразу выходите из неё. В перерывах между атаками — наносите свой урон.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">5</div>
+                    <div class="step-text">
+                        <h4>Король-кукловод: бегите В свет</h4>
+                        <p>Единственное исключение из правила. Прожекторы — не опасность, а спасение. Стойте в свету, пока фиолетовый туман не рассеется. Уворачивайтесь от хлыста (три удара рядом с целями), пил и рывков на моноцикле — часть атак наносит чистый урон. Не забывайте про мячики и хуки со стороны трибун.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">6</div>
+                    <div class="step-text">
+                        <h4>Возвращайте украденные предметы</h4>
+                        <p>Если Король или мобы украли артефакт — сразу фокусьте воришек. Не игнорируйте их, иначе останетесь без ключевых предметов к концу боя.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- ===== ПРОКАЧКА ===== -->
+        <section id="progression">
+            <h2>⚙️ Метапрогрессия и награды</h2>
+            <p class="section-desc">Шестерёнки — валюта для постоянных улучшений и разблокировки героев. В пати шестерёнок падает больше (до +15% за союзников).</p>
+
+            <div class="grid-sm">
+                <div class="card">
+                    <span class="card-icon">🔧</span>
+                    <h3>Как получать шестерёнки</h3>
+                    <p>• 1 шестерёнка за каждую звезду в раунде <br>• Предсказания Оракула в «Тёмном карнавале»: 75 или 150 шестерёнок <br>• Ежедневный бросок «Кости Судьбы» (первая победа в день в обычной Dota) <br>• В пати — до +15% за каждого союзника</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">💪</span>
+                    <h3>На что тратить</h3>
+                    <p>• <strong>Везение:</strong> выше шанс редких находок и роллов в лавке <br>• <strong>Мощь:</strong> дополнительные атрибуты и случайная примочка на старте <br>• <strong>Лавка:</strong> улучшение ассортимента <br>• Разблокировка 12 дополнительных героев (Largo, Sniper, Venomancer и др.)</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🏆</span>
+                    <h3>Награды за прохождение</h3>
+                    <p>• Билеты для сюжета «Тёмного карнавала» <br>• Наборы для Anti-Mage, Ringmaster, Clinkz, Tinker <br>• Сеты Gyrocopter и Windranger за сюжетные комнаты </p>
+                </div>
+            </div>
+
+            <div class="shop-step">
+                <h4>🌳 Дерево талантов (как в Deadlock)</h4>
+                <p>За каждое прохождение вы получаете шестерёнки. Тратить их можно во вкладке «Балаган Безумия» — на новых героев или очки общих улучшений. Покупаете один балл, проставляете его в нужной графе — можно усилить заклинания, атаку и даже удачу. Очки можно всегда сбросить.</p>
+                <p style="margin-top: 8px;">Улучшения работают по аналогии с инвестами из Deadlock: потратив определённое количество очков в одной ветке, мы получаем опцию изучить более мощное улучшение для этой стези.</p>
+            </div>
+
+            <div class="tip-box">
+                <strong>💡 Совет по прокачке:</strong>
+                <p>Чаще всего берут «Везение» (выше шанс редких находок и роллов в лавке), «Мощь» и «Лавку». Следите за жизнями на высоких сложностях и не тратьте лишние деньги впустую, если планируете закрывать ачивки без покупки воскрешений.</p>
+            </div>
+
+            <div class="tip-box">
+                <strong>💬 Совет из комментариев (xRaZze):</strong>
+                <p>«Новых героев вряд ли стоит открывать, лучше забафаться талантами (предпочитаю талики на магазин, атаку и выживание)».</p>
+            </div>
+
+            <h3 style="color: var(--text-light); margin: 30px 0 15px;">Уровни сложности</h3>
+            <div class="grid-sm">
+                <div class="card"><h3>🤡 Клоун</h3><p>Самый лёгкий. Для первого знакомства.</p></div>
+                <div class="card"><h3>🃏 Джокер</h3><p>Средний. Требует базового понимания механик.</p></div>
+                <div class="card"><h3>🎭 Шут</h3><p>Сложный. Нужны прокачанные герои и хорошая сыгранность.</p></div>
+                <div class="card"><h3>🎪 Арлекин</h3><p>Очень сложный. Для опытных групп.</p></div>
+                <div class="card"><h3>👑 Король-кукловод</h3><p>Максимальная сложность. Только для закалённых команд.</p></div>
+                <div class="card"><h3>💀 Безумие</h3><p>Бонусная сложность. Открывается после прохождения «Короля-кукловода».</p></div>
+            </div>
+
+            <div class="warning-box" style="margin-top: 25px;">
+                <strong>⚠️ Не забывайте:</strong>
+                <p>Каждую новую сложность нужно открывать прохождением предыдущей. Если застряли на «Джокере» — фармите шестерёнки и открывайте новых героев. Largo с винрейтом 63.9% сильно облегчит жизнь.</p>
+            </div>
+
+            <div class="tip-box" style="margin-top: 20px;">
+                <strong>💬 Мнение игрока (Zizu52):</strong>
+                <p>«Два уровня супер изичные можно с рандомами пройти одной рукой. Вот третий уровень уже посложнее, и надо напрягаться — с рандомами не всегда получится. Но там вроде как будет ещё 4 и 5 уровни сложности, вот там типо как будет хэлл ту дай».</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Кнопка "Наверх" -->
+    <button class="back-to-top" id="backToTop" title="Наверх">↑</button>
+
+    <footer>
+        <p>© 2026 Фан-сайт по Dota 2. Не является официальным ресурсом Valve. Данные актуальны на декабрь 2026. Патч 7.42a</p>
+    </footer>
+
+    <script>
+        // Кнопка "Наверх"
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                backToTop.style.display = 'flex';
+            } else {
+                backToTop.style.display = 'none';
+            }
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Плавная прокрутка для якорей
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const target = document.querySelector(targetId);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
